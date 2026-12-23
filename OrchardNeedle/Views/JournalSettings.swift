@@ -92,7 +92,13 @@ struct SettingsView:View {
                 Text("Feel a light pulse when marking a stitch on supported devices.").font(.caption).foregroundStyle(Cloth.muted)
             }
             FabricPanel { Text("Local by design").font(.headline);Text("All charts and notes stay on this device. No account or internet connection is required.").foregroundStyle(Cloth.muted) }
-            Text("OrchardNeedle 1.0").font(.caption).foregroundStyle(Cloth.muted)
+            FabricPanel {
+                NavigationLink { PrivacyPolicyView() } label: { Label("Privacy Policy", systemImage: "doc.text") }
+                    .frame(minHeight: 44).accessibilityIdentifier("privacyPolicy")
+                NavigationLink { PrivacyPolicyView(online: false) } label: { Text("Read policy offline").font(.caption) }
+                    .frame(minHeight:44).accessibilityIdentifier("privacyPolicyOffline")
+            }
+            Text("Orchard Needle 1.0").font(.caption).foregroundStyle(Cloth.muted)
         }.navigationTitle("").navigationBarTitleDisplayMode(.inline)
     }
 }

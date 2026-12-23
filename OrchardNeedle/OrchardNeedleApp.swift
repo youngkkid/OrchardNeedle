@@ -27,7 +27,7 @@ struct LaunchGate: View {
                     Cloth.background.ignoresSafeArea()
                     VStack(spacing:18) {
                         OrchardMark().frame(width:110,height:110).rotationEffect(.degrees(needle ? 0 : -14)).scaleEffect(needle ? 1 : 0.85)
-                        Text("OrchardNeedle").font(.system(.largeTitle,design:.serif).weight(.semibold))
+                        Text("Orchard Needle").font(.system(.largeTitle,design:.serif).weight(.semibold))
                         Text("MAKE SOMETHING BY HAND").font(.caption2.weight(.heavy)).tracking(3)
                     }.foregroundStyle(Cloth.ink)
                 }.task {
