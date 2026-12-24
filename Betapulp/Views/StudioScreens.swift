@@ -6,7 +6,7 @@ struct StudioHome: View {
         NavigationStack {
             Screen {
                 HStack(alignment:.center) {
-                    EditorialHeading(eyebrow:"ORCHARD / NEEDLE",title:"Your studio",detail:"Sketch a chart, then stitch it.")
+                    EditorialHeading(eyebrow:"BETAPULP",title:"Your studio",detail:"Sketch a chart, then stitch it.")
                     Spacer(minLength:12); OrchardMark().frame(width:70,height:70)
                 }
                 FabricPanel {
