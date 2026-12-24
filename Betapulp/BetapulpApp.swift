@@ -1,5 +1,5 @@
 import SwiftUI
-@main struct OrchardNeedleApp: App {
+@main struct BetapulpApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @StateObject private var studio = NeedleStudio()
     var body: some Scene {
@@ -27,7 +27,7 @@ struct LaunchGate: View {
                     Cloth.background.ignoresSafeArea()
                     VStack(spacing:18) {
                         OrchardMark().frame(width:110,height:110).rotationEffect(.degrees(needle ? 0 : -14)).scaleEffect(needle ? 1 : 0.85)
-                        Text("Orchard Needle").font(.system(.largeTitle,design:.serif).weight(.semibold))
+                        Text("Betapulp").font(.system(.largeTitle,design:.serif).weight(.semibold))
                         Text("MAKE SOMETHING BY HAND").font(.caption2.weight(.heavy)).tracking(3)
                     }.foregroundStyle(Cloth.ink)
                 }.task {

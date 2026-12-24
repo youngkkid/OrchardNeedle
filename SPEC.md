@@ -1,4 +1,4 @@
-# OrchardNeedle — individual specification
+# Betapulp — individual specification
 - Bundle ID: com.pearcompass.orchardneedle; iPhone; iOS 18.0+; English.
 - Offline cross-stitch atelier for crafters who need a small editable chart, correct stitch counts, and records of ongoing work. Create hoop → paint cells with thread colors → switch to Work → mark finished stitches → review rows and notes.
 - Unique interaction: actual two-mode editable stitch grid; progress is derived from the same cells. No network, accounts, remote assets, exports or medical/financial services.

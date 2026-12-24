@@ -1,5 +1,5 @@
 import XCTest
-final class OrchardNeedleUITests:XCTestCase {
+final class BetapulpUITests:XCTestCase {
     func testJourney() {
         let app=XCUIApplication();app.launch()
         if app.buttons["Continue"].waitForExistence(timeout:4){app.buttons["Continue"].tap();app.buttons["Open my studio"].tap()}

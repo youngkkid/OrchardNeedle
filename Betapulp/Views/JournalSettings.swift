@@ -98,7 +98,7 @@ struct SettingsView:View {
                 NavigationLink { PrivacyPolicyView(online: false) } label: { Text("Read policy offline").font(.caption) }
                     .frame(minHeight:44).accessibilityIdentifier("privacyPolicyOffline")
             }
-            Text("Orchard Needle 1.0").font(.caption).foregroundStyle(Cloth.muted)
+            Text("Betapulp 1.0").font(.caption).foregroundStyle(Cloth.muted)
         }.navigationTitle("").navigationBarTitleDisplayMode(.inline)
     }
 }

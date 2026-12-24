@@ -1,5 +1,5 @@
 import XCTest
-@testable import OrchardNeedle
+@testable import Betapulp
 final class EmbroideryTests:XCTestCase {
     func testCountsAndRepaint() {
         var p=NeedleProject(name:"Sample",size:4)
