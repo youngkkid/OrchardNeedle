@@ -72,7 +72,7 @@ struct StitchCell: View {
     var body:some View {
         ZStack {
             RoundedRectangle(cornerRadius:3).fill(stitch.map { Color(hex:$0.color.hex) } ?? Cloth.paper)
-            RoundedRectangle(cornerRadius:3).strokeBorder(stitch == nil ? Cloth.line : Cloth.ink.opacity(0.35),lineWidth:1)
+            RoundedRectangle(cornerRadius:3).strokeBorder(stitch == nil ? Cloth.gridLine : Cloth.ink.opacity(0.35),lineWidth:1)
             if let stitch {
                 if stitch.finished { Image(systemName:"checkmark").font(.system(size:16,weight:.heavy)).foregroundStyle(.white).shadow(color:.black.opacity(0.5),radius:1) }
                 else if symbols { Text(stitch.color.symbol).font(.system(size:18,weight:.heavy,design:.monospaced)).foregroundStyle(stitch.color == .peach || stitch.color == .honey ? Cloth.ink : .white) }
@@ -89,7 +89,7 @@ struct PaletteView: View {
                 EditorialHeading(eyebrow:"THREAD BOOK",title:"Choose a thread",detail:"Each color has its own symbol for easy reading.")
                 ForEach(ThreadColor.allCases) { color in
                     Button { selection=color;dismiss() } label: {
-                        FabricPanel { HStack{ StitchCell(stitch:Stitch(color:color),symbols:true); Text(color.name).font(.headline).foregroundStyle(Cloth.ink); Spacer(); if selection==color { Image(systemName:"checkmark.circle.fill").foregroundStyle(Cloth.berry) } } }
+                        FabricPanel { HStack{ StitchCell(stitch:Stitch(color:color),symbols:true); Text(color.name).font(.headline).foregroundStyle(Cloth.ink); Spacer(); if selection==color { Image(systemName:"checkmark.circle.fill").foregroundStyle(Cloth.accent) } } }
                     }.buttonStyle(.plain).accessibilityIdentifier("thread-\(color.rawValue)")
                 }
             }.navigationTitle("").navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}} }
@@ -117,7 +117,7 @@ struct ThreadInventory:View {
                         HStack {
                             Text("Row \(row+1)").font(.subheadline); Spacer()
                             Text("\(counts.done)/\(counts.total)").monospacedDigit().foregroundStyle(Cloth.muted)
-                            Image(systemName:counts.total > 0 && counts.done==counts.total ? "checkmark.circle.fill" : "circle").foregroundStyle(Cloth.berry)
+                            Image(systemName:counts.total > 0 && counts.done==counts.total ? "checkmark.circle.fill" : "circle").foregroundStyle(Cloth.accent)
                         }
                         .accessibilityElement(children:.combine)
                     }

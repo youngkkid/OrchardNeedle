@@ -7,7 +7,7 @@ import SwiftUI
             LaunchGate().environmentObject(studio)
                 .environment(\.locale,Locale(identifier:"en_US"))
                 .preferredColorScheme(.light)
-                .tint(Cloth.berry)
+                .tint(Cloth.accent)
                 .alert("Storage",isPresented:Binding(get:{ studio.error != nil },set:{ if !$0 { studio.error = nil } })) {
                     Button("OK",role:.cancel) { studio.error = nil }
                 } message: { Text(studio.error ?? "") }

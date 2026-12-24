@@ -1,11 +1,14 @@
 import SwiftUI
 enum Cloth {
-    static let background = Color(hex:0xFFF3CF)
-    static let paper = Color(hex:0xFFFAE9)
-    static let ink = Color(hex:0x40243D)
-    static let berry = Color(hex:0xA72E58)
-    static let muted = Color(hex:0x775D6D)
-    static let line = Color(hex:0xDDCDA8)
+    static let background = Color(hex:0xFFF5EB)
+    static let paper = Color(hex:0xFFFFFF)
+    static let ink = Color(hex:0x28272A)
+    // Tangerine for the brand, a darker orange for readable controls and labels.
+    static let accent = Color(hex:0xB74616)
+    static let vividOrange = Color(hex:0xF36B24)
+    static let muted = Color(hex:0x655B56)
+    static let line = Color(hex:0xC9AA96)
+    static let gridLine = Color(hex:0x9B8270)
 }
 extension Color {
     init(hex:UInt32) { self.init(red:Double((hex>>16)&255)/255,green:Double((hex>>8)&255)/255,blue:Double(hex&255)/255) }
@@ -13,9 +16,9 @@ extension Color {
 struct OrchardMark: View {
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius:20).fill(Cloth.berry)
+            RoundedRectangle(cornerRadius:20).fill(Cloth.ink)
             VStack(spacing:3) {
-                Image(systemName:"leaf.fill").font(.system(size:20)).rotationEffect(.degrees(20)).foregroundStyle(Color(hex:0xF5D589))
+                Image(systemName:"leaf.fill").font(.system(size:20)).rotationEffect(.degrees(20)).foregroundStyle(Cloth.vividOrange)
                 LazyVGrid(columns:Array(repeating:GridItem(.fixed(11),spacing:2), count:5),spacing:2) {
                     ForEach(0..<25) { i in
                         Text([0,4,20,24,21,23].contains(i) ? " " : "×")
@@ -34,13 +37,13 @@ struct TextileButton: View {
         Button(action:action) {
             Text(title).font(.headline.weight(.semibold)).foregroundStyle(.white)
                 .frame(maxWidth:.infinity,minHeight:48).padding(.horizontal,8)
-                .background(Cloth.berry,in:RoundedRectangle(cornerRadius:11))
+                .background(Cloth.accent,in:RoundedRectangle(cornerRadius:11))
         }.buttonStyle(.plain)
     }
 }
 struct LabelTag: View {
     let text:String
-    var body: some View { Text(text).font(.caption.weight(.heavy)).tracking(1).foregroundStyle(Cloth.berry) }
+    var body: some View { Text(text).font(.caption.weight(.heavy)).tracking(1).foregroundStyle(Cloth.accent) }
 }
 struct FabricPanel<Content:View>: View {
     @ViewBuilder var content: Content

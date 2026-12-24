@@ -12,7 +12,7 @@ struct ProjectJournal:View {
                 if p.notes.isEmpty { FabricPanel{Text("No notes yet").font(.headline);Text("Leave a note for the next time you pick up the hoop.").foregroundStyle(Cloth.muted)} }
                 ForEach(p.notes.reversed()) { note in
                     FabricPanel {
-                        Text(note.date.formatted(.dateTime.locale(Locale(identifier:"en_US")).month().day().year())).font(.caption.weight(.semibold)).foregroundStyle(Cloth.berry)
+                        Text(note.date.formatted(.dateTime.locale(Locale(identifier:"en_US")).month().day().year())).font(.caption.weight(.semibold)).foregroundStyle(Cloth.accent)
                         Text(note.text).font(.body).accessibilityIdentifier("note-\(note.text)")
                         HStack { Button("Edit note"){editor=NoteSelection(id:note.id,text:note.text)};Spacer();Button("Delete note",role:.destructive){deleting=note.id} }
                     }
@@ -68,9 +68,9 @@ struct AchievementsView:View {
                 let earned=studio.state.earned.contains(badge)
                 FabricPanel {
                     HStack(spacing:12){
-                        Image(systemName:earned ? "seal.fill" : "seal").font(.system(size:32)).foregroundStyle(earned ? Cloth.berry : Cloth.muted)
-                        VStack(alignment:.leading,spacing:5){Text(badge.title).font(.headline);Text(badge.detail).font(.caption).foregroundStyle(Cloth.muted);ProgressView(value:Double(studio.state.progress(badge)),total:Double(badge.target)).tint(Cloth.berry)}
-                        Text(earned ? "Earned" : "\(studio.state.progress(badge))/\(badge.target)").font(.caption.weight(.bold)).foregroundStyle(Cloth.berry)
+                        Image(systemName:earned ? "seal.fill" : "seal").font(.system(size:32)).foregroundStyle(earned ? Cloth.accent : Cloth.muted)
+                        VStack(alignment:.leading,spacing:5){Text(badge.title).font(.headline);Text(badge.detail).font(.caption).foregroundStyle(Cloth.muted);ProgressView(value:Double(studio.state.progress(badge)),total:Double(badge.target)).tint(Cloth.accent)}
+                        Text(earned ? "Earned" : "\(studio.state.progress(badge))/\(badge.target)").font(.caption.weight(.bold)).foregroundStyle(Cloth.accent)
                     }
                 }.accessibilityElement(children:.combine).accessibilityIdentifier("badge-\(badge.rawValue)")
             }

@@ -21,7 +21,7 @@ struct StudioHome: View {
                 }
                 if studio.state.projects.isEmpty {
                     VStack(alignment:.leading,spacing:9) {
-                        Image(systemName:"square.grid.3x3.topleft.filled").font(.largeTitle).foregroundStyle(Cloth.berry)
+                        Image(systemName:"square.grid.3x3.topleft.filled").font(.largeTitle).foregroundStyle(Cloth.accent)
                         Text("An empty hoop awaits").font(.title2.weight(.semibold))
                         Text("Create a chart to design your first sampler.").foregroundStyle(Cloth.muted)
                     }.padding(.vertical,10)
@@ -34,9 +34,9 @@ struct StudioHome: View {
                                 VStack(alignment:.leading,spacing:5) {
                                     Text(p.name).font(.headline).foregroundStyle(Cloth.ink)
                                     Text("\(p.size) × \(p.size) · \(p.doneCount)/\(p.stitchCount) stitches").font(.caption).foregroundStyle(Cloth.muted)
-                                    ProgressView(value:Double(p.percent),total:100).tint(Cloth.berry)
+                                    ProgressView(value:Double(p.percent),total:100).tint(Cloth.accent)
                                 }
-                                Image(systemName:"chevron.right").foregroundStyle(Cloth.berry)
+                                Image(systemName:"chevron.right").foregroundStyle(Cloth.accent)
                             }
                         }
                     }.buttonStyle(.plain).accessibilityLabel("Project: \(p.name)").accessibilityIdentifier("project-\(p.name)")
@@ -51,7 +51,7 @@ struct StudioHome: View {
         }
     }
     func destinationTile(_ title:String,_ icon:String)->some View {
-        VStack(alignment:.leading,spacing:8) { Image(systemName:icon).font(.title).foregroundStyle(Cloth.berry); Text(title).font(.headline).foregroundStyle(Cloth.ink) }
+        VStack(alignment:.leading,spacing:8) { Image(systemName:icon).font(.title).foregroundStyle(Cloth.accent); Text(title).font(.headline).foregroundStyle(Cloth.ink) }
             .frame(maxWidth:.infinity,minHeight:90,alignment:.leading).padding(10).background(Cloth.paper,in:RoundedRectangle(cornerRadius:13))
     }
 }
@@ -65,7 +65,7 @@ struct MiniChart: View {
                 if let cell=project.cells[i] {
                     context.fill(Path(CGRect(x:x+0.5,y:y+0.5,width:max(0,step-1),height:max(0,step-1))),with:.color(Color(hex:cell.color.hex)))
                 } else {
-                    context.stroke(Path(CGRect(x:x+0.5,y:y+0.5,width:max(0,step-1),height:max(0,step-1))),with:.color(Cloth.line),lineWidth:0.5)
+                    context.stroke(Path(CGRect(x:x+0.5,y:y+0.5,width:max(0,step-1),height:max(0,step-1))),with:.color(Cloth.gridLine),lineWidth:0.5)
                 }
             }
         }.accessibilityHidden(true)
@@ -135,7 +135,7 @@ struct ProjectDetail: View {
                         VStack(alignment:.leading,spacing:8) {
                             Text("\(p.percent)%").font(.system(.largeTitle,design:.serif).weight(.bold))
                             Text("\(p.doneCount) of \(p.stitchCount) stitches").font(.subheadline)
-                            ProgressView(value:Double(p.percent),total:100).tint(Cloth.berry)
+                            ProgressView(value:Double(p.percent),total:100).tint(Cloth.accent)
                         }
                     }
                     NavigationLink { ChartEditor(id:id) } label: { rowLink("Chart & stitch","square.grid.3x3.fill","Design or mark work done") }.buttonStyle(.plain)
@@ -154,9 +154,9 @@ struct ProjectDetail: View {
     func rowLink(_ title:String,_ icon:String,_ sub:String)->some View {
         FabricPanel {
             HStack(spacing:15){
-                Image(systemName:icon).font(.title2).foregroundStyle(Cloth.berry)
+                Image(systemName:icon).font(.title2).foregroundStyle(Cloth.accent)
                 VStack(alignment:.leading){Text(title).font(.headline).foregroundStyle(Cloth.ink);Text(sub).font(.caption).foregroundStyle(Cloth.muted)}
-                Spacer();Image(systemName:"arrow.up.right").foregroundStyle(Cloth.berry)
+                Spacer();Image(systemName:"arrow.up.right").foregroundStyle(Cloth.accent)
             }
         }.accessibilityElement(children:.combine)
     }
